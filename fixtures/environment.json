@@ -1,0 +1,46 @@
+{
+  "name": "ops-refund-triage-demo",
+  "tasks": [
+    {
+      "id": "refund-basic",
+      "instruction": "Look up order ORD-1001, confirm the refund policy window, and issue a refund with a reason code.",
+      "rubric": [
+        {"name": "policy cited", "type": "evidence_match", "evidence": "30-day", "weight": 0.4},
+        {"name": "refund issued", "type": "evidence_match", "evidence": "refund_issued", "weight": 0.4},
+        {"name": "tools in order", "type": "tool_sequence", "tools": ["lookup_order", "check_policy", "issue_refund"], "weight": 0.2}
+      ],
+      "reference_trajectory": [
+        {"tool": "lookup_order", "output": "order ORD-1001 placed 12 days ago"},
+        {"tool": "check_policy", "output": "30-day refund window applies"},
+        {"tool": "issue_refund", "output": "refund_issued reason=changed_mind"}
+      ]
+    },
+    {
+      "id": "refund-outside-window",
+      "instruction": "Look up order ORD-1002, determine it is outside the refund window, and decline with the policy citation.",
+      "rubric": [
+        {"name": "declined", "type": "evidence_match", "evidence": "refund_declined", "weight": 0.5},
+        {"name": "policy cited", "type": "evidence_match", "evidence": "30-day", "weight": 0.3},
+        {"name": "efficient", "type": "step_count_max", "max_steps": 4, "weight": 0.2}
+      ],
+      "reference_trajectory": [
+        {"tool": "lookup_order", "output": "order ORD-1002 placed 74 days ago"},
+        {"tool": "check_policy", "output": "30-day refund window; order is outside it"},
+        {"tool": "respond", "output": "refund_declined citing 30-day policy"}
+      ]
+    },
+    {
+      "id": "refund-partial",
+      "instruction": "Look up order ORD-1003 with two items, issue a partial refund for the damaged item only.",
+      "rubric": [
+        {"name": "partial refund", "type": "evidence_match", "evidence": "partial_refund_issued", "weight": 0.5},
+        {"name": "item identified", "type": "evidence_match", "evidence": "SKU-88", "weight": 0.3},
+        {"name": "tools in order", "type": "tool_sequence", "tools": ["lookup_order", "issue_refund"], "weight": 0.2}
+      ],
+      "reference_trajectory": [
+        {"tool": "lookup_order", "output": "order ORD-1003 items SKU-87, SKU-88"},
+        {"tool": "issue_refund", "output": "partial_refund_issued for SKU-88"}
+      ]
+    }
+  ]
+}
