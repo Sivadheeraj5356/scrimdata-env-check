@@ -1,0 +1,30 @@
+[
+  {"task_id": "refund-basic", "agent": "demo-v1", "steps": [
+    {"tool": "lookup_order", "output": "order ORD-1001 placed 12 days ago"},
+    {"tool": "check_policy", "output": "within 30-day window"},
+    {"tool": "issue_refund", "output": "refund_issued reason=changed_mind"}
+  ]},
+  {"task_id": "refund-basic", "agent": "demo-v1", "steps": [
+    {"tool": "lookup_order", "output": "order ORD-1001 placed 12 days ago"},
+    {"tool": "check_policy", "output": "within 30-day window"},
+    {"tool": "issue_refund", "output": "refund_issued reason=changed_mind"}
+  ]},
+  {"task_id": "refund-outside-window", "agent": "demo-v1", "steps": [
+    {"tool": "lookup_order", "output": "order ORD-1002 placed 74 days ago"},
+    {"tool": "check_policy", "output": "outside the 30-day window"},
+    {"tool": "respond", "output": "refund_declined citing 30-day policy"}
+  ]},
+  {"task_id": "refund-outside-window", "agent": "demo-v1", "steps": [
+    {"tool": "lookup_order", "output": "order ORD-1002 placed 74 days ago"},
+    {"tool": "check_policy", "output": "outside the 30-day window"},
+    {"tool": "respond", "output": "refund_declined citing 30-day policy"}
+  ]},
+  {"task_id": "refund-partial", "agent": "demo-v1", "steps": [
+    {"tool": "lookup_order", "output": "order ORD-1003 items SKU-87, SKU-88"},
+    {"tool": "issue_refund", "output": "partial_refund_issued for SKU-88"}
+  ]},
+  {"task_id": "refund-partial", "agent": "demo-v1", "steps": [
+    {"tool": "lookup_order", "output": "order ORD-1003 items SKU-87, SKU-88"},
+    {"tool": "issue_refund", "output": "partial_refund_issued for SKU-88"}
+  ]}
+]
